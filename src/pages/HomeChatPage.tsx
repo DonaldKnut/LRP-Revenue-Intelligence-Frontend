@@ -7,7 +7,7 @@ import { lrpApi } from '@/api/lrpApi'
 import type { AnalyticsQueryResponse } from '@/api/types'
 import { useAuth } from '@/auth/AuthContext'
 import { Banner, Button } from '@/components/ui'
-import { SendIcon, SparkIcon } from '@/components/icons'
+import { SendIcon } from '@/components/icons'
 import { LOGO_URL } from '@/lib/brand'
 import { formatDateTime, formatMoney } from '@/lib/phone'
 import { chatQuestionSchema } from '@/lib/validation'
@@ -111,12 +111,10 @@ export function HomeChatPage() {
       <main className="gpt-main" id="main">
         {empty ? (
           <section className="gpt-hero">
-            <div className="gpt-hero-orb" aria-hidden />
-            <img src={LOGO_URL} alt="" className="gpt-hero-logo" />
-            <h1 className="display-font">How can I help with revenue today?</h1>
+            <h1 className="display-font">Ask about approved revenue data</h1>
             <p className="subtext">
-              Ask in English. Answers come only from the API — with metric, period,
-              source, and freshness. Nothing is invented in the browser.
+              Answers come only from the API — with the metric, period, source and
+              freshness attached. Nothing is invented in the browser.
             </p>
             <div className="suggestion-grid">
               {SUGGESTIONS.map((s) => (
@@ -126,7 +124,7 @@ export function HomeChatPage() {
                   className="suggestion-card"
                   onClick={() => void ask(s)}
                 >
-                  <SparkIcon className="suggestion-icon" />
+                  <span aria-hidden>→</span>
                   <span>{s}</span>
                 </button>
               ))}
@@ -148,7 +146,7 @@ export function HomeChatPage() {
                 )}
                 <div className="gpt-msg-body">
                   <p>{item.text}</p>
-                  {item.payload?.kind === 'result' ? (
+                  {item.payload?.kind === 'result' && item.payload.metricId ? (
                     <ResultCard payload={item.payload} />
                   ) : null}
                   {item.payload?.kind === 'clarification' ? (
@@ -164,7 +162,7 @@ export function HomeChatPage() {
                 </div>
               </article>
             ))}
-            {busy ? <p className="subtext gpt-thinking">Thinking with approved metrics…</p> : null}
+            {busy ? <p className="subtext gpt-thinking">Retrieving approved metrics…</p> : null}
             <div ref={endRef} />
           </section>
         )}

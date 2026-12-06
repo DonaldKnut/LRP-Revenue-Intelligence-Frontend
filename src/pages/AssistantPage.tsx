@@ -126,7 +126,7 @@ export function AssistantPage() {
               aria-label={item.role === 'user' ? 'Your question' : 'Assistant reply'}
             >
               <p>{item.text}</p>
-              {item.payload?.kind === 'result' ? (
+              {item.payload?.kind === 'result' && item.payload.metricId ? (
                 <ResultMeta payload={item.payload} />
               ) : null}
               {item.payload?.kind === 'clarification' ? (

@@ -1,3 +1,4 @@
+@layer legacy {
 :root {
   /* Lagos theme — deep green glass */
   --lagos-green: #008751;
@@ -27,8 +28,12 @@
   --warn-soft: #fef0c7;
   --forecast: #175cd3;
   --forecast-soft: #eff8ff;
-  --shadow: 0 24px 80px rgba(0, 61, 40, 0.18);
-  --radius: 18px;
+  --shadow: 0 1px 2px rgba(20, 17, 15, 0.06);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --paper: #f6f3ec;
+  --paper-raised: #fffdf9;
+  --rule: #e3ded2;
   --font-display: 'Fraunces', 'Times New Roman', serif;
   --font-ui: 'Inter', system-ui, sans-serif;
   color-scheme: light;
@@ -60,6 +65,16 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   min-width: 0;
+}
+
+/* Figures line up in columns — the defining mark of a data product */
+.kpi-value,
+.paye-id,
+.glass-stats strong,
+.answer-figure,
+table td:not(:first-child) {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
 }
 
 img,
@@ -164,6 +179,9 @@ h3 {
   color-scheme: dark;
   --bg: #111813;
   --bg-elevated: #1b241e;
+  --paper: #131a15;
+  --paper-raised: #1b241e;
+  --rule: #2c3730;
   --ink: #e8eee9;
   --ink-muted: #a4b0a7;
   --line: rgba(224, 238, 226, 0.13);
@@ -183,32 +201,4 @@ h3 {
     transform: translateY(0);
   }
 }
-
-@keyframes floaty {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes pulseGlow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(0, 168, 107, 0.35);
-  }
-  50% {
-    box-shadow: 0 0 28px 4px rgba(0, 168, 107, 0.25);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 100% 50%;
-  }
 }

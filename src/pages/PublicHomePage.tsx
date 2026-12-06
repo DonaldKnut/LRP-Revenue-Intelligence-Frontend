@@ -3,24 +3,53 @@ import { Link } from 'react-router-dom'
 import { appConfig } from '@/api/config'
 import { HERO_VIDEO_URL, LOGO_URL } from '@/lib/brand'
 
+/** The hero film is heavy, so it is only requested on desktop widths. */
+const HERO_VIDEO_QUERY = '(min-width: 900px)'
+
 const FEATURES = [
   {
     title: 'Approved metrics only',
-    body: 'Every answer cites metric, period, source, and freshness — never invented in the browser.',
+    body: 'Every answer cites its metric, period, source, and freshness. Nothing is invented in the browser.',
   },
   {
     title: 'Geographic clarity',
-    body: 'Explore LGAs and wards you are cleared to see, with aggregation thresholds respected.',
+    body: 'Explore the LGAs and wards your permissions cover, with aggregation thresholds respected.',
   },
   {
-    title: 'Forecasts, labeled',
-    body: 'Projections and anomaly signals stay clearly marked so decisions stay grounded.',
+    title: 'Forecasts, labelled',
+    body: 'Projections and anomaly signals stay marked as such, so decisions stay grounded in what was measured.',
   },
 ]
+
+const PROVENANCE = [
+  { label: 'Metric', value: 'From the approved catalog' },
+  { label: 'Period', value: 'Start and end date' },
+  { label: 'Source', value: 'Named agency feed' },
+  { label: 'Freshness', value: 'Timestamped' },
+]
+
+const SAMPLE_BARS = [38, 52, 47, 64, 58, 71, 66, 82]
+
+function useDesktopViewport() {
+  const [isDesktop, setIsDesktop] = useState(
+    () =>
+      typeof window !== 'undefined' && window.matchMedia(HERO_VIDEO_QUERY).matches,
+  )
+
+  useEffect(() => {
+    const query = window.matchMedia(HERO_VIDEO_QUERY)
+    const onChange = (event: MediaQueryListEvent) => setIsDesktop(event.matches)
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
+
+  return isDesktop
+}
 
 export function PublicHomePage() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const showHeroVideo = useDesktopViewport()
 
   useEffect(() => {
     function onScroll() {
@@ -67,7 +96,7 @@ export function PublicHomePage() {
           <Link
             to="/login"
             state={{ from: '/chat' }}
-            className="btn btn-primary public-cta public-cta-header public-cta-pulse"
+            className="btn btn-primary public-cta public-cta-header"
           >
             Sign in
           </Link>
@@ -126,97 +155,119 @@ export function PublicHomePage() {
       </nav>
 
       <main>
-        <section className="public-hero" aria-label="Introduction">
-          <div className="public-hero-media" aria-hidden>
-            <video
-              className="public-hero-video"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-            >
-              <source src={HERO_VIDEO_URL} type="video/mp4" />
-            </video>
-            <div className="public-hero-veil" />
-          </div>
+        <section
+          className={`public-hero ${showHeroVideo ? '' : 'is-quiet'}`}
+          aria-label="Introduction"
+        >
+          {showHeroVideo ? (
+            <div className="public-hero-media" aria-hidden>
+              <video
+                className="public-hero-video"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+              >
+                <source src={HERO_VIDEO_URL} type="video/mp4" />
+              </video>
+              <div className="public-hero-veil" />
+            </div>
+          ) : null}
 
           <div className="public-hero-copy anim-fade-up">
             <p className="public-eyebrow">Lagos Revenue Platform</p>
-            <h1 className="display-font">Revenue intelligence, elegantly clear</h1>
+            <h1 className="display-font">See what your agency collected, and where.</h1>
             <p className="public-lead">
-              Ask approved questions, explore geography you are cleared to see, and keep forecasts
-              labeled as projections — built for Lagos agencies.
+              Ask a question in plain English and get answers scoped to your agency’s
+              permissions — each one carrying the metric, reporting period, data source
+              and freshness behind it.
             </p>
             <div className="legal-actions public-hero-ctas">
-              <Link to="/chat" className="btn btn-glow public-cta public-cta-hero public-cta-pulse">
-                <span>Try the assistant</span>
-                <span className="public-cta-arrow" aria-hidden>
-                  →
-                </span>
+              <Link to="/chat" className="btn btn-primary public-cta public-cta-hero">
+                Open the assistant
               </Link>
               <Link
                 to="/login"
                 state={{ from: '/chat' }}
                 className="btn btn-secondary public-cta public-cta-hero"
               >
-                Sign in to continue
+                Sign in
               </Link>
             </div>
+            <ul className="public-hero-provenance" aria-label="Included with every answer">
+              {PROVENANCE.map((item) => (
+                <li key={item.label}>
+                  <span>{item.label}</span>
+                  <strong>{item.value}</strong>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <section className="public-illustrate" aria-label="How it works">
+        <section className="public-illustrate" aria-label="How answers are returned">
           <div className="public-illustrate-copy anim-fade-up">
             <p className="public-eyebrow">Inside the platform</p>
-            <h2 className="display-font">From Lagos collections to clear answers</h2>
+            <h2 className="display-font">Every answer arrives with its paperwork</h2>
             <p>
-              Watch revenue signals move from agency sources into scoped views — measured facts
-              stay labeled, forecasts stay projections, and geography respects your clearance.
+              Revenue moves from agency sources into scoped views. Measured totals stay
+              labelled as measured, forecasts stay labelled as forecasts, and geography is
+              limited to the areas your permissions cover.
             </p>
           </div>
 
-          <div className="public-illustrate-stage anim-fade-up" aria-hidden>
-            <div className="illus-orbit">
-              <span className="illus-node n1">Agency</span>
-              <span className="illus-node n2">LGA</span>
-              <span className="illus-node n3">Ward</span>
-              <span className="illus-node n4">Freshness</span>
-            </div>
-            <div className="illus-core">
-              <img src={LOGO_URL} alt="" />
-              <strong>LRP Insight</strong>
-              <em>Approved catalog only</em>
-            </div>
-            <div className="illus-beams">
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="illus-card-stack">
-              <div className="illus-sheet s1">
-                <span>Total revenue</span>
-                <b>Measured</b>
+          <figure className="public-illustrate-stage anim-fade-up">
+            <div className="answer-preview">
+              <div className="answer-preview-head">
+                <span>Example answer</span>
+                <strong>IGR.TOTAL.REVENUE</strong>
               </div>
-              <div className="illus-sheet s2">
-                <span>By geography</span>
-                <b>Scoped</b>
+              <div className="answer-preview-body">
+                <span className="answer-preview-label">
+                  Last 30 days · Lagos Island LGA
+                </span>
+                <p className="answer-figure">₦1,284,900,000</p>
+                <span className="answer-preview-delta">
+                  <span aria-hidden>▲</span> 4.2% on the previous 30 days
+                </span>
               </div>
-              <div className="illus-sheet s3">
-                <span>Next-month outlook</span>
-                <b>Forecast</b>
+              <div className="answer-preview-bars" aria-hidden>
+                {SAMPLE_BARS.map((height, index) => (
+                  <i key={index} style={{ height: `${height}%` }} />
+                ))}
               </div>
+              <div className="answer-preview-axis" aria-hidden>
+                <span>1 Nov</span>
+                <span>30 Nov</span>
+              </div>
+              <dl className="answer-preview-meta">
+                <div>
+                  <dt>Source</dt>
+                  <dd>LRP collections ledger</dd>
+                </div>
+                <div>
+                  <dt>Freshness</dt>
+                  <dd>05 Dec 2026, 06:00</dd>
+                </div>
+                <div>
+                  <dt>Coverage</dt>
+                  <dd>Agency scope · 4 LGAs</dd>
+                </div>
+              </dl>
             </div>
-          </div>
+            <figcaption className="answer-preview-caption">
+              Illustration only — not live agency data.
+            </figcaption>
+          </figure>
         </section>
 
         <section className="public-features" aria-label="Capabilities">
           {FEATURES.map((f, i) => (
-            <article
-              key={f.title}
-              className="public-feature anim-fade-up"
-              style={{ animationDelay: `${0.08 * (i + 1)}s` }}
-            >
+            <article key={f.title} className="public-feature">
+              <span className="public-feature-index">
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <h2 className="display-font">{f.title}</h2>
               <p>{f.body}</p>
             </article>

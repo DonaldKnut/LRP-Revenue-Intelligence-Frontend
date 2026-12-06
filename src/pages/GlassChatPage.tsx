@@ -32,7 +32,6 @@ import {
   ShieldIcon,
   SettingsIcon,
   SendIcon,
-  SparkIcon,
   SunIcon,
   UserCircleIcon,
 } from '@/components/icons'
@@ -89,7 +88,7 @@ const NAV_GROUPS = [
   {
     label: 'Workspace',
     links: [
-      { to: '/chat', end: true, label: 'Assistant', icon: SparkIcon },
+      { to: '/chat', end: true, label: 'Assistant', icon: QueryIcon },
       { to: '/app', end: true, label: 'Dashboard', icon: DashboardIcon },
     ],
   },
@@ -413,8 +412,8 @@ export function GlassChatPage() {
         )
       } else if (payload.kind === 'unsupported') {
         toast.info(
-          payload.message ?? 'That one is outside what I can measure here — happy to try another angle.',
-          'Let’s try another way',
+          payload.message ?? 'That ask is outside the approved catalog. Try revenue, geography or collections.',
+          'Not in the catalog',
         )
       }
     } catch (err) {
@@ -698,8 +697,7 @@ export function GlassChatPage() {
               aria-label="Take a tour"
               onClick={startTour}
             >
-              <SparkIcon className="glass-action-icon" />
-              <span>Take a tour</span>
+              <span>Product tour</span>
             </button>
             <button
               type="button"
@@ -722,27 +720,11 @@ export function GlassChatPage() {
         <div className="glass-center-scroll">
           {empty ? (
             <section className="glass-hero anim-fade-up">
-              <div className="glass-hero-mark" aria-hidden>
-                <SparkIcon />
-              </div>
               <p className="glass-hero-eyebrow">Lagos Revenue Platform</p>
-              <div className="glass-hero-illustration" aria-hidden>
-                <svg viewBox="0 0 240 104" fill="none">
-                  <path d="M22 81.5h196" stroke="#DCE8DE" strokeWidth="1.5" />
-                  <path d="M38 81V57h18v24M73 81V43h18v38M108 81V54h18v27M143 81V30h18v51M178 81V18h18v63" fill="#DDF0E2" />
-                  <path d="m31 63 40-17 35 10 36-25 43-12" stroke="#168150" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx="185" cy="19" r="5" fill="#fff" stroke="#168150" strokeWidth="3" />
-                  <path d="m178 22 7-7 7 3" stroke="#168150" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span className="glass-illustration-note">
-                  <span className="glass-illustration-dot" />
-                  Revenue trends
-                  <strong>↗</strong>
-                </span>
-              </div>
-              <h1>Make your next revenue decision.</h1>
+              <h1>Ask about your revenue.</h1>
               <p className="glass-hero-sub">
-                Ask about your agency’s revenue metrics, or explore clear, practical tax guidance below.
+                Approved metrics for your agency, or plain guidance on Lagos tax — each
+                revenue answer carrying its metric, period, source and freshness.
               </p>
               {!isAuthenticated ? (
                 <p className="glass-guest-quota" role="status">
@@ -784,7 +766,7 @@ export function GlassChatPage() {
                     <span className="glass-card-kicker">{c.eyebrow}</span>
                     <strong>{c.title}</strong>
                     <span>{c.sub}</span>
-                    <span className="glass-card-arrow" aria-hidden>↗</span>
+                    <span className="glass-card-arrow" aria-hidden>→</span>
                   </button>
                 ))}
               </div>
@@ -904,7 +886,7 @@ export function GlassChatPage() {
                         ? renderSmartText(item.text)
                         : item.text}
                     </p>
-                    {item.payload?.kind === 'result' ? (
+                    {item.payload?.kind === 'result' && item.payload.metricId ? (
                       <ResultMeta payload={item.payload} />
                     ) : null}
                     {item.role === 'assistant' && item.payload?.links?.length ? (
@@ -921,7 +903,6 @@ export function GlassChatPage() {
                             className="glass-suggest-chip"
                             onClick={() => void ask(s.prompt)}
                           >
-                            <SparkIcon className="glass-suggest-chip-icon" />
                             {s.label}
                           </button>
                         ))}
@@ -944,7 +925,7 @@ export function GlassChatPage() {
                 <div className="glass-thinking-panel" role="status" aria-live="polite">
                   <span className="glass-thinking-orb" aria-hidden />
                   <div>
-                    <strong>Working through the analytics pipeline</strong>
+                    <strong>Retrieving approved metrics</strong>
                     <p className="glass-thinking">{thinkingLabel ?? 'Preparing your answer…'}</p>
                   </div>
                 </div>
@@ -1405,16 +1386,16 @@ function assistantText(payload: AnalyticsQueryResponse): string {
     return (
       payload.clarificationQuestion ??
       payload.explanation ??
-      'Happy to help — could you share a little more so I get this right?'
+      'Add a metric or a date range and I can run that.'
     )
   }
   if (payload.kind === 'unsupported') {
     return (
       payload.message ??
-      'I appreciate the question — it isn’t something I can measure in the approved catalog. I’m here for revenue totals, geography, and collection counts whenever you’re ready.'
+      'That question sits outside the approved catalog. Supported asks: revenue totals, geography, and collection counts.'
     )
   }
-  return payload.explanation ?? 'Here’s what I found from the approved catalog.'
+  return payload.explanation ?? 'Result from the approved catalog.'
 }
 
 function ResultMeta({ payload }: { payload: AnalyticsQueryResponse }) {

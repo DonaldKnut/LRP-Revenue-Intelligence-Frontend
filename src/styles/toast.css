@@ -1,3 +1,4 @@
+@layer legacy {
 .toast-viewport {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));
@@ -145,4 +146,5 @@
     right: max(1rem, env(safe-area-inset-right));
     width: auto;
   }
+}
 }

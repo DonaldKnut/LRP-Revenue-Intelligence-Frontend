@@ -1,0 +1,321 @@
+/* ============================================================
+   Hand-crafted dark theme.
+   Warm stone surfaces, one restrained gold accent, hairline
+   borders, flat depth. Replaces the green glass / neon glow.
+   Imported last and unlayered so it wins over legacy styles.
+   ============================================================ */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --lagos-green: #3f8f68;
+  --lagos-green-bright: #c9a86a;
+  --lagos-green-deep: #1f4a37;
+  --lagos-ink: #141210;
+  --lagos-glow: rgba(201, 168, 106, 0);
+  --lagos-glass: rgba(32, 29, 25, 0.85);
+  --lagos-glass-border: rgba(236, 232, 223, 0.1);
+  --lagos-text: #ece8df;
+  --lagos-muted: #a9a396;
+
+  --bg: #1b1815;
+  --bg-elevated: #201d19;
+  --paper: #1b1815;
+  --paper-raised: #201d19;
+  --rule: #322e26;
+  --ink: #ece8df;
+  --ink-muted: #a9a396;
+  --line: rgba(236, 232, 223, 0.1);
+  --danger-soft: #3a2320;
+  --ok-soft: #1c3227;
+  --warn-soft: #3a3120;
+  --forecast-soft: #22272f;
+}
+
+:root[data-theme='dark'] body {
+  background: #1b1815;
+  color: #ece8df;
+}
+
+/* --- App shell / chat surfaces: flat, no radial green halo --- */
+:root[data-theme='dark'] .glass-app {
+  --glass-panel: #201d19;
+  --glass-border: #322e26;
+  --glass-text: #ece8df;
+  --glass-muted: #a9a396;
+  --glass-glow: rgba(201, 168, 106, 0);
+  background: #1b1815;
+  color: #ece8df;
+}
+
+:root[data-theme='dark'] .glass-bg {
+  background: #1b1815 !important;
+  background-image: none !important;
+}
+
+:root[data-theme='dark'] .glass-left-inner,
+:root[data-theme='dark'] .glass-right-inner {
+  border-color: #322e26;
+  background: #201d19;
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02), 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme='dark'] .glass-brand-row,
+:root[data-theme='dark'] .glass-right-top {
+  border-color: #322e26;
+  background: #201d19;
+}
+
+:root[data-theme='dark'] .glass-center-top {
+  border-color: #2a251e;
+  background: rgba(27, 24, 21, 0.92);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* --- Typography --- */
+:root[data-theme='dark'] .glass-brand-text,
+:root[data-theme='dark'] .glass-card strong,
+:root[data-theme='dark'] .glass-widget h2,
+:root[data-theme='dark'] .glass-widget h3,
+:root[data-theme='dark'] .glass-detail-heading strong,
+:root[data-theme='dark'] .glass-profile-summary strong,
+:root[data-theme='dark'] .glass-account-copy strong,
+:root[data-theme='dark'] .glass-agency-card strong,
+:root[data-theme='dark'] .glass-link-chip-copy strong {
+  color: #ece8df;
+}
+
+:root[data-theme='dark'] .glass-hero h1 {
+  color: #f4f0e8;
+}
+
+:root[data-theme='dark'] .glass-context strong,
+:root[data-theme='dark'] .glass-suggestions-heading h2 {
+  color: #e9e3d7;
+}
+
+:root[data-theme='dark'] .glass-context,
+:root[data-theme='dark'] .glass-hero-sub,
+:root[data-theme='dark'] .glass-card > span:not(.glass-card-kicker):not(.glass-card-arrow),
+:root[data-theme='dark'] .glass-widget-copy,
+:root[data-theme='dark'] .glass-detail-copy,
+:root[data-theme='dark'] .glass-account-copy span,
+:root[data-theme='dark'] .glass-signin-copy span,
+:root[data-theme='dark'] .glass-tool-copy span,
+:root[data-theme='dark'] .glass-agency-card > span:last-child,
+:root[data-theme='dark'] .glass-profile-summary span,
+:root[data-theme='dark'] .glass-profile-details dt,
+:root[data-theme='dark'] .glass-link-chip-copy small,
+:root[data-theme='dark'] .glass-setting-note,
+:root[data-theme='dark'] .glass-suggestions-heading > span {
+  color: #a9a396;
+}
+
+/* Accent labels read gold, not neon green */
+:root[data-theme='dark'] .glass-hero-eyebrow,
+:root[data-theme='dark'] .glass-card-kicker,
+:root[data-theme='dark'] .glass-badge {
+  color: #d3b57f !important;
+  letter-spacing: 0.09em;
+}
+
+/* --- Cards, bubbles, composer, widgets: flat surfaces --- */
+:root[data-theme='dark'] .glass-composer,
+:root[data-theme='dark'] .glass-card,
+:root[data-theme='dark'] .glass-bubble,
+:root[data-theme='dark'] .glass-widget,
+:root[data-theme='dark'] .glass-link-chip {
+  border-color: #322e26 !important;
+  background: #201d19 !important;
+  background-image: none !important;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .glass-composer {
+  background: #26221c !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+:root[data-theme='dark'] .glass-msg.user .glass-bubble {
+  border-color: #3a352c;
+  background: #26221c !important;
+}
+
+:root[data-theme='dark'] .glass-result {
+  border-color: #322e26;
+  background: #201d19;
+}
+
+:root[data-theme='dark'] .glass-result ul,
+:root[data-theme='dark'] .glass-profile-details dd {
+  color: #a9a396;
+}
+
+/* Inline links + chips: gold underline, no gradient pill */
+:root[data-theme='dark'] .glass-inline-link {
+  color: #d3b57f !important;
+  background: none !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(211, 181, 127, 0.45);
+}
+
+:root[data-theme='dark'] .glass-suggest-chip {
+  border-color: #3a352c;
+  background: #26221c;
+  color: #d3b57f;
+}
+
+:root[data-theme='dark'] .glass-suggest-chip:hover {
+  border-color: #57503f;
+  background: #2b2721;
+  color: #e6cf9f;
+}
+
+:root[data-theme='dark'] .glass-msg-edit {
+  border-color: #3a352c;
+  background: #26221c;
+  color: #c9a86a;
+}
+
+/* Thinking panel + modal */
+:root[data-theme='dark'] .glass-thinking-panel,
+:root[data-theme='dark'] .glass-account-modal-card {
+  border-color: #322e26;
+  background: #201d19;
+  background-image: none !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme='dark'] .glass-account-modal-scrim {
+  background: rgba(10, 9, 7, 0.66);
+}
+
+/* Sidebar nav + account + tools: warm hover/active, no green wash */
+:root[data-theme='dark'] .glass-nav-item {
+  color: #a9a396;
+}
+
+:root[data-theme='dark'] .glass-nav-item:hover,
+:root[data-theme='dark'] .glass-account-button:hover,
+:root[data-theme='dark'] .glass-signin-card:hover,
+:root[data-theme='dark'] .glass-tool-button:hover {
+  border-color: #3a352c;
+  background: #26221c;
+  color: #ece8df;
+}
+
+:root[data-theme='dark'] .glass-nav-item.active,
+:root[data-theme='dark'] .glass-account-button.active,
+:root[data-theme='dark'] .glass-tool-button.active {
+  border-color: #4a4335;
+  background: #2a261e;
+  color: #e6cf9f;
+}
+
+:root[data-theme='dark'] .glass-account-button,
+:root[data-theme='dark'] .glass-signin-card {
+  border-color: #322e26;
+  background: #201d19;
+  background-image: none;
+}
+
+:root[data-theme='dark'] .glass-account-mark,
+:root[data-theme='dark'] .glass-signin-mark,
+:root[data-theme='dark'] .glass-agency-mark {
+  border-color: #322e26;
+  background: #171512;
+}
+
+:root[data-theme='dark'] .glass-signin-action,
+:root[data-theme='dark'] .glass-account-chevron {
+  background: #26221c;
+  color: #c9a86a;
+}
+
+:root[data-theme='dark'] .glass-tool-tile.profile,
+:root[data-theme='dark'] .glass-tool-tile.settings {
+  background: #26221c;
+  color: #c9a86a;
+}
+
+:root[data-theme='dark'] .glass-agency-card,
+:root[data-theme='dark'] .glass-stats div,
+:root[data-theme='dark'] .glass-theme-options button.active {
+  border-color: #322e26;
+  background: #26221c;
+}
+
+:root[data-theme='dark'] .glass-sidebar-footer,
+:root[data-theme='dark'] .glass-profile-details > div {
+  border-color: #2a251e;
+}
+
+:root[data-theme='dark'] .glass-detail-close,
+:root[data-theme='dark'] .glass-icon-btn,
+:root[data-theme='dark'] .glass-chip-btn,
+:root[data-theme='dark'] .glass-panel-secondary,
+:root[data-theme='dark'] .glass-theme-options button,
+:root[data-theme='dark'] .glass-sidebar-detail {
+  border-color: #322e26;
+  background: #201d19;
+  color: #d7d0c2;
+}
+
+:root[data-theme='dark'] .glass-icon-btn:hover,
+:root[data-theme='dark'] .glass-chip-btn:hover {
+  border-color: #4a4335;
+  background: #26221c;
+}
+
+:root[data-theme='dark'] .glass-upgrade {
+  border-color: #3a352c;
+  background: #23201b;
+}
+
+:root[data-theme='dark'] .glass-upgrade strong {
+  color: #e9e3d7;
+}
+
+:root[data-theme='dark'] .glass-upgrade p {
+  color: #a9a396;
+}
+
+/* Primary action: institutional green, not neon */
+:root[data-theme='dark'] .glass-panel-primary {
+  background: #0b6b47;
+  color: #fff;
+}
+
+/* Focus ring: warm gold instead of neon green */
+:root[data-theme='dark'] button:focus-visible,
+:root[data-theme='dark'] a:focus-visible,
+:root[data-theme='dark'] .side-link:focus-visible,
+:root[data-theme='dark'] .glass-nav-item:focus-visible {
+  outline-color: #c9a86a;
+}
+
+/* Tour card / WhatsApp panel (legacy class names, still used as fallback) */
+:root[data-theme='dark'] .chat-tour-card,
+:root[data-theme='dark'] .wa-panel {
+  border-color: #322e26;
+  background: #201d19;
+  background-image: none;
+  color: #ece8df;
+}
+
+:root[data-theme='dark'] .chat-tour-card h2,
+:root[data-theme='dark'] .wa-panel h2 {
+  color: #ece8df;
+}
+
+:root[data-theme='dark'] .chat-tour-card > p,
+:root[data-theme='dark'] .wa-panel .subtext {
+  color: #a9a396;
+}
+
+:root[data-theme='dark'] .chat-tour-progress-track {
+  background: #322e26;
+}
+

@@ -53,6 +53,12 @@ Point `VITE_API_BASE_URL` at the Nest API (`/api/v1`). All UI calls go through `
 | `npm run build` | Production build |
 | `npm run preview` | Preview build |
 
+## Styling (Tailwind + dark theme)
+
+- **Tailwind v4** is wired via `@tailwindcss/vite` (see `vite.config.ts`). Entry: `src/styles/tailwind.css` (`@theme` tokens, `dark:` variant bound to the app's `[data-theme='dark']` attribute). Preflight is intentionally disabled so the existing design system keeps working.
+- Cascade layers: `src/styles/{global,app,glass,toast}.css` are wrapped in `@layer legacy` (declared first in `tailwind.css`) so Tailwind utilities override them. Converted components (shared `ui.tsx`, `WhatsAppLauncher`, `ToastViewport`) now use utility classes; the large `glass.css` chat stylesheet is being migrated incrementally.
+- **Dark theme**: `src/styles/theme-refresh.css` re-skins the chat to a warm-stone palette with a single gold accent, hairline borders and flat surfaces (no green radial glow / gradient cards). Toggle light/dark from the chat **Settings** panel.
+
 ## Security notes
 
 - No secrets, DB credentials, or model-provider keys in frontend code
